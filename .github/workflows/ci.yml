@@ -1,0 +1,30 @@
+name: CI
+
+# main으로 보내는 PR이 열리거나 새 커밋이 올라올 때마다 실행
+on:
+  pull_request:
+    branches: [main]
+
+# 코드 읽기 권한만 부여
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 깃허브의 빈 컴퓨터에 코드 내려받음
+      - uses: actions/checkout@v7
+
+      # 2. .nvmrc에 적힌 버전의 Node 설치
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # 3. package-lock.json에 적힌 버전 그대로 라이브러리를 설치
+      - run: npm ci
+
+      # 4. 하나라도 실패하면 PR에 빨간 X 표시가 뜨도록 설정
+      - run: npm run lint
+      - run: npm run build
