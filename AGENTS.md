@@ -4,6 +4,7 @@
 
 ## 스택
 - React, TypeScript, Vite
+- 페이지 이동: React Router
 - 린트: Oxlint
 - 패키지 매니저: npm
 
@@ -11,6 +12,13 @@
 - 개발 서버: `npm run dev`
 - 린트: `npm run lint`
 - 타입 체크와 빌드: `npm run build`
+
+## 폴더 구조
+필요해질 때 만든다. 빈 폴더를 미리 만들지 않는다.
+- `src/pages`: 주소 하나에 해당하는 화면
+- `src/features`: 기능별 코드
+- `src/components`: 여러 화면이 함께 쓰는 컴포넌트
+- `src/api`: 서버 요청
 
 ## 코드 규칙
 - `any`를 쓰지 않는다.
